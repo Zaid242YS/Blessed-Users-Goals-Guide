@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Guide - Discipline & Goal Mastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============ VARIABLES ============ */
+    :root {
+      --bg-primary: #faf7f2;
+      --bg-card: #ffffff;
+      --bg-code: #f1ebe0;
+      --bg-gradient: linear-gradient(135deg, #1e3a5f 0%, #2d5a47 100%);
+      --text-primary: #1a1a2e;
+      --text-secondary: #4a5568;
+      --border: #e8e0d5;
+      --accent: #1e6f5c;
+      --accent-light: rgba(30,111,92,0.1);
+      --gold: #d4a853;
+      --deep-blue: #1e3a5f;
+      --shadow: 0 2px 8px rgba(30,58,95,0.12);
+      --radius: 12px;
+    }
+    [data-theme="dark"] {
+      --bg-primary: #0d1b2a;
+      --bg-card: #1b263b;
+      --bg-code: #2d3e50;
+      --text-primary: #e8e8e8;
+      --text-secondary: #a0aec0;
+      --border: #2d3e50;
+      --accent: #29a745;
+      --gold: #f0c14b;
+      --shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* ============ BASE ============ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; }
+
+    /* ============ LAYOUT ============ */
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+    
+    /* ============ HEADER ============ */
+    .bismillah { background: var(--bg-gradient); color: var(--gold); text-align: center; padding: 0.75rem; font-size: 1.35rem; font-family: 'Scheherazade New', serif; letter-spacing: 1px; }
+    header { background: var(--bg-card); border-bottom: 3px solid var(--accent); padding: 1rem; position: sticky; top: 0; z-index: 100; }
+    header .container { display: flex; justify-content: space-between; align-items: center; padding: 0 1.5rem; max-width: 800px; }
+    header h1 { font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem; color: var(--deep-blue); }
+    [data-theme="dark"] header h1 { color: var(--gold); }
+    .header-actions { display: flex; gap: 0.5rem; }
+    .btn { padding: 0.5rem 1rem; border: none; border-radius: var(--radius); font-weight: 500; cursor: pointer; transition: 0.2s; text-decoration: none; font-size: 0.9rem; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent) 0%, #289672 100%); color: white; box-shadow: 0 2px 4px rgba(30,111,92,0.3); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 8px rgba(30,111,92,0.4); }
+    .btn-ghost { background: transparent; border: 2px solid var(--border); color: var(--text-primary); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-btn { background: none; border: none; font-size: 1.25rem; cursor: pointer; padding: 0.5rem; }
+
+    /* ============ NAV ============ */
+    .toc { background: var(--bg-card); border: 2px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; border-left: 4px solid var(--gold); }
+    .toc h2 { font-size: 1rem; margin-bottom: 1rem; color: var(--gold); }
+    .toc ol { padding-left: 1.25rem; }
+    .toc li { margin-bottom: 0.5rem; }
+    .toc a { color: var(--text-primary); text-decoration: none; transition: 0.2s; }
+    .toc a:hover { color: var(--accent); }
+
+    /* ============ SECTIONS ============ */
+    section { margin-bottom: 3rem; }
+    h2 { font-size: 1.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 3px solid var(--accent); color: var(--deep-blue); }
+    [data-theme="dark"] h2 { color: var(--gold); }
+    h3 { font-size: 1.15rem; margin: 1.5rem 0 0.75rem; color: var(--accent); }
+    h4 { font-size: 1rem; margin: 1rem 0 0.5rem; }
+    p { margin-bottom: 1rem; color: var(--text-secondary); }
+    
+    /* ============ LISTS ============ */
+    ul, ol { margin-bottom: 1rem; padding-left: 1.5rem; color: var(--text-secondary); }
+    li { margin-bottom: 0.5rem; }
+    
+    /* ============ CARDS ============ */
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem; box-shadow: var(--shadow); border-left: 4px solid var(--accent); transition: 0.2s; }
+    .card:hover { box-shadow: 0 4px 12px rgba(30,58,95,0.15); }
+    .card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .card-icon { font-size: 1.5rem; }
+    .card-title { font-weight: 600; font-size: 1.05rem; color: var(--deep-blue); }
+    [data-theme="dark"] .card-title { color: var(--gold); }
+
+    /* ============ TIPS & NOTES ============ */
+    .tip, .note, .warning { padding: 1rem 1.25rem; border-radius: var(--radius); margin: 1rem 0; border-left: 4px solid; }
+    .tip { background: rgba(30,111,92,0.1); border-color: var(--accent); }
+    .note { background: rgba(30,58,95,0.1); border-color: var(--deep-blue); }
+    .warning { background: rgba(212,168,83,0.15); border-color: var(--gold); }
+    .tip-title, .note-title, .warning-title { font-weight: 600; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; color: var(--text-primary); }
+
+    /* ============ CODE ============ */
+    code { background: var(--bg-code); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9rem; font-family: 'SF Mono', Consolas, monospace; }
+    
+    /* ============ STEPS ============ */
+    .steps { counter-reset: step; }
+    .step { position: relative; padding-left: 3rem; margin-bottom: 1.5rem; }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; background: linear-gradient(135deg, var(--accent) 0%, #289672 100%); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.9rem; box-shadow: 0 2px 4px rgba(30,111,92,0.3); }
+    .step-title { font-weight: 600; margin-bottom: 0.5rem; color: var(--deep-blue); }
+    [data-theme="dark"] .step-title { color: var(--gold); }
+    .step p { margin-bottom: 0.5rem; }
+
+    /* ============ KEYBOARD ============ */
+    kbd { background: var(--bg-code); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.4rem; font-size: 0.85rem; font-family: inherit; box-shadow: 0 1px 0 var(--border); }
+
+    /* ============ FEATURE GRID ============ */
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .feature { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; text-align: center; box-shadow: var(--shadow); border-top: 4px solid var(--gold); transition: 0.2s; }
+    .feature:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(30,58,95,0.15); }
+    .feature-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .feature-name { font-weight: 600; margin-bottom: 0.25rem; color: var(--deep-blue); }
+    [data-theme="dark"] .feature-name { color: var(--gold); }
+    .feature-desc { font-size: 0.85rem; color: var(--text-secondary); }
+
+    /* ============ TABLE ============ */
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: linear-gradient(135deg, var(--deep-blue) 0%, #2d5a47 100%); color: white; font-weight: 600; }
+    td { color: var(--text-secondary); background: var(--bg-card); }
+
+    /* ============ FOOTER ============ */
+    footer { margin-top: 3rem; padding: 2rem; border-top: 2px solid var(--accent); text-align: center; color: var(--text-secondary); font-size: 0.9rem; background: var(--bg-card); }
+    footer a { color: var(--accent); }
+    .footer-credit { background: var(--bg-gradient); color: white; text-align: center; padding: 1rem; font-size: 0.85rem; }
+    .footer-credit a { color: var(--gold); text-decoration: none; }
+    .footer-credit a:hover { text-decoration: underline; }
+
+    /* ============ PRINT ============ */
+    @media print {
+      header, .toc, .theme-btn, .btn { display: none; }
+      body { background: white; color: black; }
+      .container { max-width: 100%; }
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 640px) {
+      .container { padding: 1rem; }
+      header .container { flex-direction: column; gap: 0.75rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+  <header>
+    <div class="container">
+      <h1>📘 User Guide</h1>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-primary">Open App</a>
+        <button class="btn btn-ghost" onclick="window.print()">🖨️ Print</button>
+        <button class="theme-btn" id="theme-toggle">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- INTRO -->
+    <section id="intro">
+      <h2>🎯 Welcome to Goal Mastery</h2>
+      <p>Goal Mastery is a personal discipline and accountability application designed to help you set meaningful goals, track your progress, and build lasting habits through consistent check-ins and streak tracking.</p>
+      
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="feature-icon">📝</div>
+          <div class="feature-name">Set Goals</div>
+          <div class="feature-desc">Create and organize your personal and professional goals</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✅</div>
+          <div class="feature-name">Daily Check-Ins</div>
+          <div class="feature-desc">Track progress and reflect on your journey</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🔥</div>
+          <div class="feature-name">Streak Tracking</div>
+          <div class="feature-desc">Build momentum with consecutive day streaks</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">📊</div>
+          <div class="feature-name">Analytics</div>
+          <div class="feature-desc">Visualize your progress and patterns</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLE OF CONTENTS -->
+    <nav class="toc">
+      <h2>📑 Table of Contents</h2>
+      <ol>
+        <li><a href="#getting-started">Getting Started</a></li>
+        <li><a href="#creating-goals">Creating Goals</a></li>
+        <li><a href="#check-ins">Daily Check-Ins</a></li>
+        <li><a href="#streaks">Understanding Streaks</a></li>
+        <li><a href="#filtering">Filtering & Searching</a></li>
+        <li><a href="#analytics">Analytics Dashboard</a></li>
+        <li><a href="#data-management">Data Management</a></li>
+        <li><a href="#settings">Settings & Preferences</a></li>
+        <li><a href="#best-practices">Best Practices</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+      </ol>
+    </nav>
+
+    <!-- GETTING STARTED -->
+    <section id="getting-started">
+      <h2>1. Getting Started</h2>
+      <p>Goal Mastery runs entirely in your browser and stores all data locally on your device. No account or internet connection is required after the initial page load.</p>
+
+      <h3>First Launch</h3>
+      <p>When you first open the application, you'll see an empty dashboard with a prompt to create your first goal. The app starts fresh with no demo data — everything you see will be goals you've personally created.</p>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">💡</span>
+          <span class="card-title">Quick Start</span>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-title">Create Your First Goal</div>
+            <p>Click the <strong>"+ New Goal"</strong> button or <strong>"Create Your First Goal"</strong> in the empty state.</p>
+          </div>
+          <div class="step">
+            <div class="step-title">Fill In Details</div>
+            <p>Enter a title, description, select a category and priority, and optionally set a target date.</p>
+          </div>
+          <div class="step">
+            <div class="step-title">Start Checking In</div>
+            <p>Click <strong>"Check In"</strong> on your goal card daily to track progress and build streaks.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Navigation</h3>
+      <p>The app has three main views accessible from the header:</p>
+      <ul>
+        <li><strong>Dashboard</strong> — Your main workspace showing all goals with quick stats</li>
+        <li><strong>Goals</strong> — Same as Dashboard (unified view for simplicity)</li>
+        <li><strong>Analytics</strong> — Charts and statistics about your overall progress</li>
+      </ul>
+    </section>
+
+    <!-- CREATING GOALS -->
+    <section id="creating-goals">
+      <h2>2. Creating Goals</h2>
+      <p>Goals are the foundation of the app. Each goal represents something you want to achieve and can be tracked over time.</p>
+
+      <h3>Goal Properties</h3>
+      <table>
+        <tr>
+          <th>Field</th>
+          <th>Description</th>
+          <th>Required</th>
+        </tr>
+        <tr>
+          <td><strong>Title</strong></td>
+          <td>A clear, concise name for your goal</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Description</strong></td>
+          <td>Additional details, motivation, or specifics</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td><strong>Category</strong></td>
+          <td>Health, Career, Finance, Relationships, Spiritual, Personal</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Priority</strong></td>
+          <td>Critical, High, Medium, Low</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Target Date</strong></td>
+          <td>When you aim to complete this goal</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td><strong>Status</strong></td>
+          <td>Active, Completed, Paused</td>
+          <td>Yes</td>
+        </tr>
+      </table>
+
+      <h3>Categories Explained</h3>
+      <ul>
+        <li><strong>Health</strong> — Fitness, nutrition, sleep, medical goals</li>
+        <li><strong>Career</strong> — Professional development, job-related objectives</li>
+        <li><strong>Finance</strong> — Savings, investments, debt reduction</li>
+        <li><strong>Relationships</strong> — Family, friendships, networking</li>
+        <li><strong>Spiritual</strong> — Faith, meditation, mindfulness practices</li>
+        <li><strong>Personal</strong> — Hobbies, learning, self-improvement</li>
+      </ul>
+
+      <h3>Priority Levels</h3>
+      <ul>
+        <li><strong style="color:#dc2626">Critical</strong> — Must be done, highest urgency</li>
+        <li><strong style="color:#ea580c">High</strong> — Important, should prioritize</li>
+        <li><strong style="color:#ca8a04">Medium</strong> — Moderate importance</li>
+        <li><strong style="color:#16a34a">Low</strong> — Nice to have, can wait</li>
+      </ul>
+
+      <div class="tip">
+        <div class="tip-title">💡 Pro Tip</div>
+        <p>Write goals using the SMART framework: <strong>S</strong>pecific, <strong>M</strong>easurable, <strong>A</strong>chievable, <strong>R</strong>elevant, <strong>T</strong>ime-bound. Instead of "Get fit," try "Run 5K in under 30 minutes by March 1st."</p>
+      </div>
+    </section>
+
+    <!-- CHECK-INS -->
+    <section id="check-ins">
+      <h2>3. Daily Check-Ins</h2>
+      <p>Check-ins are the heart of building discipline. Each check-in records your progress and maintains your streak.</p>
+
+      <h3>How to Check In</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-title">Open Check-In Form</div>
+          <p>Click the <strong>"Check In"</strong> button on any goal card.</p>
+        </div>
+        <div class="step">
+          <div class="step-title">Set Progress Percentage</div>
+          <p>Enter your current progress (0-100%). This represents how close you are to completing the goal.</p>
+        </div>
+        <div class="step">
+          <div class="step-title">Select Your Mood</div>
+          <p>Choose how you're feeling about this goal:</p>
+          <ul>
+            <li>😓 <strong>Struggling</strong> — Having difficulty, facing obstacles</li>
+            <li>😐 <strong>Maintaining</strong> — Steady progress, holding the line</li>
+            <li>🔥 <strong>Thriving</strong> — Excellent progress, feeling motivated</li>
+          </ul>
+        </div>
+        <div class="step">
+          <div class="step-title">Write a Reflection</div>
+          <p>Optional but recommended. Note what you accomplished, obstacles faced, or insights gained.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <div class="note-title">📝 Note</div>
+        <p>Check-ins are date-stamped. Checking in multiple times on the same day will add multiple entries but only count as one day for streak purposes.</p>
+      </div>
+    </section>
+
+    <!-- STREAKS -->
+    <section id="streaks">
+      <h2>4. Understanding Streaks</h2>
+      <p>Streaks represent consecutive days of check-ins and are a powerful motivator for building habits.</p>
+
+      <h3>How Streaks Work</h3>
+      <ul>
+        <li>Each day you check in on a goal adds +1 to your current streak</li>
+        <li>Missing a day resets your current streak to 0</li>
+        <li>Your longest streak is always preserved for reference</li>
+        <li>Streaks are calculated per goal, not globally</li>
+      </ul>
+
+      <h3>Streak Display</h3>
+      <p>Streaks are shown on each goal card with fire emojis:</p>
+      <ul>
+        <li>🎯 — No active streak (0 days)</li>
+        <li>🔥 — 1 day streak</li>
+        <li>🔥🔥 — 2 day streak</li>
+        <li>🔥🔥🔥 — 3 day streak</li>
+        <li>🔥🔥🔥🔥🔥 — 5+ day streak (maximum display)</li>
+      </ul>
+
+      <div class="warning">
+        <div class="warning-title">⚠️ Important</div>
+        <p>Streaks are based on calendar days, not 24-hour periods. If you check in at 11pm on Monday and 1am on Tuesday, those count as two separate days.</p>
+      </div>
+    </section>
+
+    <!-- FILTERING -->
+    <section id="filtering">
+      <h2>5. Filtering & Searching</h2>
+      <p>As your goal list grows, use filters and search to find specific goals quickly.</p>
+
+      <h3>Category Filter</h3>
+      <p>Use the dropdown menu in the action bar to filter goals by category. Select "All Categories" to show everything.</p>
+
+      <h3>Search</h3>
+      <p>Type in the search box to filter goals by title or description. Search is instant and case-insensitive.</p>
+
+      <div class="tip">
+        <div class="tip-title">💡 Pro Tip</div>
+        <p>Combine category filter with search for precise results. For example, filter by "Health" and search "run" to find all running-related health goals.</p>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="analytics">
+      <h2>6. Analytics Dashboard</h2>
+      <p>The Analytics view provides insights into your overall progress and patterns.</p>
+
+      <h3>Available Metrics</h3>
+      <table>
+        <tr>
+          <th>Metric</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td><strong>Completion Rate</strong></td>
+          <td>Percentage of goals marked as "Completed"</td>
+        </tr>
+        <tr>
+          <td><strong>Avg Progress</strong></td>
+          <td>Average progress percentage across all goals</td>
+        </tr>
+        <tr>
+          <td><strong>Best Streak</strong></td>
+          <td>Your longest streak across all goals</td>
+        </tr>
+        <tr>
+          <td><strong>Total Check-Ins</strong></td>
+          <td>Sum of all check-ins across all goals</td>
+        </tr>
+      </table>
+
+      <h3>Goals by Category</h3>
+      <p>A visual breakdown showing how your goals are distributed across categories. Useful for identifying if you're focusing too heavily on one area of life.</p>
+    </section>
+
+    <!-- DATA MANAGEMENT -->
+    <section id="data-management">
+      <h2>7. Data Management</h2>
+      <p>Your data is stored locally in your browser. The footer contains tools for managing your data.</p>
+
+      <h3>Available Actions</h3>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">🖨️</span>
+          <span class="card-title">Print</span>
+        </div>
+        <p>Generates a printer-friendly view of all your goals with their progress, streaks, and target dates. Useful for offline review or physical accountability.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">📥</span>
+          <span class="card-title">Export</span>
+        </div>
+        <p>Downloads all your data as a JSON file. Use this for:</p>
+        <ul>
+          <li>Creating backups before clearing data</li>
+          <li>Transferring data to another device/browser</li>
+          <li>Archiving your goal history</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">📤</span>
+          <span class="card-title">Import</span>
+        </div>
+        <p>Restores data from a previously exported JSON file. This <strong>replaces</strong> all current data — make sure to export first if you want to keep existing goals.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">🗑️</span>
+          <span class="card-title">Clear All</span>
+        </div>
+        <p>Permanently deletes all goals, check-ins, and progress. A confirmation dialog will appear to prevent accidental deletion.</p>
+      </div>
+
+      <div class="warning">
+        <div class="warning-title">⚠️ Data Storage</div>
+        <p>Data is stored in your browser's localStorage. Clearing browser data, using incognito mode, or switching browsers will result in data loss. <strong>Export regularly</strong> to prevent losing your progress.</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings">
+      <h2>8. Settings & Preferences</h2>
+
+      <h3>Theme Toggle</h3>
+      <p>Click the 🌙/☀️ button in the header to switch between light and dark modes. Your preference is saved automatically.</p>
+
+      <h3>Auto-Save</h3>
+      <p>All changes are saved automatically. The footer shows the last save time. There is no manual save button needed.</p>
+    </section>
+
+    <!-- BEST PRACTICES -->
+    <section id="best-practices">
+      <h2>9. Best Practices</h2>
+
+      <h3>For Effective Goal Setting</h3>
+      <ul>
+        <li><strong>Start Small</strong> — Begin with 3-5 goals to avoid overwhelm</li>
+        <li><strong>Be Specific</strong> — "Read 20 pages daily" beats "Read more"</li>
+        <li><strong>Balance Categories</strong> — Don't neglect any life area</li>
+        <li><strong>Set Realistic Targets</strong> — Achievable goals build momentum</li>
+        <li><strong>Review Weekly</strong> — Adjust goals that aren't working</li>
+      </ul>
+
+      <h3>For Building Streaks</h3>
+      <ul>
+        <li><strong>Check In Daily</strong> — Set a daily reminder on your phone</li>
+        <li><strong>Same Time Each Day</strong> — Habit stacking works (e.g., after morning coffee)</li>
+        <li><strong>Don't Break the Chain</strong> — Visual streaks are powerful motivators</li>
+        <li><strong>Forgive Yourself</strong> — If you miss a day, start fresh immediately</li>
+      </ul>
+
+      <h3>For Data Safety</h3>
+      <ul>
+        <li><strong>Export Weekly</strong> — Create regular backups</li>
+        <li><strong>Name Exports Clearly</strong> — Include dates in filenames</li>
+        <li><strong>Store Backups Safely</strong> — Cloud storage or email to yourself</li>
+      </ul>
+
+      <div class="tip">
+        <div class="tip-title">💡 The 2-Day Rule</div>
+        <p>Never miss two days in a row. Missing one day happens — life gets busy. But missing two days starts a new (bad) habit. If you miss Monday, make Tuesday non-negotiable.</p>
+      </div>
+    </section>
+
+    <!-- TROUBLESHOOTING -->
+    <section id="troubleshooting">
+      <h2>10. Troubleshooting</h2>
+
+      <h3>Data Not Saving</h3>
+      <ul>
+        <li>Check if you're in incognito/private browsing mode</li>
+        <li>Ensure localStorage is not disabled in browser settings</li>
+        <li>Check if browser storage is full (clear other site data)</li>
+      </ul>
+
+      <h3>Data Disappeared</h3>
+      <ul>
+        <li>Did you clear browser data? Data cannot be recovered without a backup</li>
+        <li>Are you using a different browser? Data is browser-specific</li>
+        <li>Try importing from a previous export file</li>
+      </ul>
+
+      <h3>App Not Loading</h3>
+      <ul>
+        <li>Try refreshing the page (<kbd>Ctrl</kbd> + <kbd>R</kbd> or <kbd>Cmd</kbd> + <kbd>R</kbd>)</li>
+        <li>Clear browser cache and reload</li>
+        <li>Try a different browser</li>
+      </ul>
+
+      <h3>Print Not Working</h3>
+      <ul>
+        <li>Ensure pop-ups are not blocked</li>
+        <li>Try <kbd>Ctrl</kbd> + <kbd>P</kbd> or <kbd>Cmd</kbd> + <kbd>P</kbd> directly</li>
+        <li>Check your printer settings</li>
+      </ul>
+    </section>
+
+    <!-- KEYBOARD SHORTCUTS -->
+    <section id="shortcuts">
+      <h2>Keyboard Reference</h2>
+      <table>
+        <tr>
+          <th>Action</th>
+          <th>Shortcut</th>
+        </tr>
+        <tr>
+          <td>Print Page</td>
+          <td><kbd>Ctrl</kbd> + <kbd>P</kbd> / <kbd>Cmd</kbd> + <kbd>P</kbd></td>
+        </tr>
+        <tr>
+          <td>Refresh Page</td>
+          <td><kbd>Ctrl</kbd> + <kbd>R</kbd> / <kbd>Cmd</kbd> + <kbd>R</kbd></td>
+        </tr>
+        <tr>
+          <td>Close Modal</td>
+          <td><kbd>Esc</kbd> or click outside</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Discipline & Goal Mastery App — User Guide v1.0</p>
+    <p>Built for personal accountability and continuous improvement.</p>
+    <p style="margin-top:1rem"><a href="index.html">← Back to Application</a></p>
+  </footer>
+
+  <div class="footer-credit">
+    Developed and Compiled by <strong>Zaid Adib Ansari</strong> — <a href="https://balancedmiddlepath.com" target="_blank">The Balanced Middle Path Academy, LLC</a>
+  </div>
+
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('gm_guide_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('gm_guide_theme', next);
+      themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Smooth scroll for TOC links
+    document.querySelectorAll('.toc a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
